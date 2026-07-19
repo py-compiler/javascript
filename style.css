@@ -1,0 +1,517 @@
+/* ==========================================================================
+   Online JavaScript IDE - Premium Light Theme Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-body: #f8fafc;
+  --bg-header: #ffffff;
+  --bg-editor: #ffffff;
+  --bg-gutter: #f8fafc;
+  --bg-terminal: #0f172a;
+  --border-color: #e2e8f0;
+  
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-white: #ffffff;
+  
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --accent-green: #10b981;
+  --accent-green-hover: #059669;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Consolas', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ==========================================================================
+   1. Header & Brand Logo
+   ========================================================================== */
+.app-header {
+  background-color: var(--bg-header);
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  background-color: #f7df1e;
+  color: #000000;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 2px 4px rgba(247, 223, 30, 0.3);
+}
+
+.brand-name {
+  font-size: 16px;
+  color: var(--text-main);
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+
+.brand-name strong {
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   2. Toolbar Actions
+   ========================================================================== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 220px);
+  gap: 12px;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tool-btn {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: var(--primary-color);
+}
+
+.tool-btn.sec {
+  background-color: #f8fafc;
+  color: var(--text-muted);
+}
+
+.tool-btn.sec:hover {
+  background-color: #e2e8f0;
+  color: var(--text-main);
+}
+
+.run-main-btn {
+  background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-hover) 100%);
+  color: #ffffff;
+  border: none;
+  height: 34px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.run-main-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.icon-only {
+  width: 34px;
+  padding: 0;
+}
+
+.args-input {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  height: 34px;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  width: 170px;
+}
+
+.args-input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ==========================================================================
+   3. Main Workspace Split
+   ========================================================================== */
+.workspace {
+  flex: 1;
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 51px);
+  overflow: hidden;
+  background-color: var(--bg-body);
+}
+
+.editor-pane {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-editor);
+}
+
+.terminal-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-terminal);
+  transition: flex 0.2s ease-in-out;
+}
+
+.terminal-pane.expanded {
+  flex: 3.5 !important;
+}
+
+/* Tabs Bar */
+.tabs-header {
+  background-color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.editor-tabs {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  gap: 3px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e2e8f0;
+  color: var(--text-muted);
+  padding: 0 14px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+  border-top: 2px solid transparent;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  background-color: #cbd5e1;
+  color: var(--text-main);
+}
+
+.tab.active {
+  background-color: var(--bg-editor);
+  color: var(--primary-color);
+  border-top-color: var(--primary-color);
+  font-weight: 600;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.tab-label {
+  white-space: nowrap;
+}
+
+.tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab-close:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.add-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.add-tab-btn:hover {
+  background-color: #e2e8f0;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   4. High-Contrast Code Editor Box (Light Theme)
+   ========================================================================== */
+.code-editor-box {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-editor);
+}
+
+.gutter {
+  width: 50px;
+  background-color: var(--bg-gutter);
+  border-right: 1px solid var(--border-color);
+  color: #94a3b8;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 22px;
+  text-align: right;
+  padding: 12px 10px 12px 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+.gutter-line.active {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.editor-input {
+  flex: 1;
+  background-color: var(--bg-editor);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 12px 16px;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  tab-size: 2;
+  caret-color: var(--primary-color);
+}
+
+.editor-status-bar {
+  height: 26px;
+  background-color: #f1f5f9;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   5. Terminal / Output Console (Dark Slate Contrast)
+   ========================================================================== */
+.output-header-tabs {
+  background-color: #1e293b;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-bottom: 1px solid #334155;
+  padding: 0 10px;
+  gap: 8px;
+}
+
+.out-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  height: 38px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.out-tab.active {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+}
+
+.badge-num {
+  background-color: #334155;
+  color: #94a3b8;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+
+.terminal-toolbar {
+  background-color: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.term-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.term-tool-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.term-tool-btn:hover {
+  color: #f8fafc;
+  background-color: #1e293b;
+}
+
+.badge-online {
+  font-size: 11px;
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.badge-online .dot {
+  width: 7px;
+  height: 7px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.terminal-screen {
+  flex: 1;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: #f8fafc;
+  overflow-y: auto;
+}
+
+.term-line {
+  margin-bottom: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.term-line.welcome {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.term-line.hint {
+  color: #64748b;
+}
+
+.term-line.stdout {
+  color: #f8fafc;
+}
+
+.term-line.stderr {
+  color: #f43f5e;
+}
+
+.term-line.info {
+  color: #a855f7;
+}
+
+.prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #38bdf8;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: #38bdf8;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

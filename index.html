@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online JavaScript Compiler & IDE</title>
+  <meta name="description" content="Free Online JavaScript Compiler, Editor and Interpreter. Write, run and test JavaScript code online.">
+  
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Light Theme CSS -->
+  <link rel="stylesheet" href="style.css?v=20260720_01">
+</head>
+<body>
+  <div class="app-root">
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fab fa-js"></i>
+        </div>
+        <span class="brand-name">Online <strong>JavaScript</strong> IDE</span>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="toolbar">
+        <div class="tool-group left">
+          <button class="tool-btn" id="open_file" title="Open File"><i class="fas fa-folder-open"></i></button>
+          <button class="tool-btn" id="save_file" title="Save File"><i class="fas fa-save"></i></button>
+          <button class="tool-btn" id="reset_code" title="Clear/Reset Code"><i class="fas fa-eraser"></i></button>
+          <button class="tool-btn" id="undo-editor" title="Undo (Ctrl+Z)"><i class="fas fa-undo-alt"></i></button>
+          <button class="tool-btn" id="redo-editor" title="Redo (Ctrl+Y)"><i class="fas fa-redo-alt"></i></button>
+          <button class="tool-btn" id="toggle-split" title="Toggle Layout Split"><i class="fas fa-columns"></i></button>
+          <button class="tool-btn" id="toggle-theme" title="Toggle Theme"><i class="fas fa-adjust"></i></button>
+        </div>
+
+        <div class="tool-group right">
+          <button class="run-main-btn" id="run-btn" title="Run Code (Ctrl+Enter)">
+            <i class="fas fa-play"></i> <span>Run Code</span>
+          </button>
+          <button class="tool-btn sec" id="share-btn"><i class="fas fa-share-alt"></i> Share</button>
+          <button class="tool-btn sec" id="debug-btn"><i class="fas fa-bug"></i> Debug</button>
+          <button class="tool-btn sec icon-only" id="support-btn" title="Support"><i class="fas fa-heart"></i></button>
+          <input type="text" class="args-input" id="input_arguments" placeholder="CLI Arguments">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Split -->
+    <main class="workspace" id="workspace">
+      <!-- Left Panel: Code Editor -->
+      <section class="editor-pane">
+        <!-- Tabs bar -->
+        <div class="tabs-header">
+          <ul class="editor-tabs" id="editor-tabs">
+            <li class="tab active" data-tab-id="main-js">
+              <span class="tab-label">main.js</span>
+              <span class="tab-close">&times;</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- High-contrast Code Editor Area -->
+        <div class="code-editor-box">
+          <div class="gutter" id="editor-gutter"></div>
+          <textarea class="editor-input" id="editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+
+        <!-- Status footer -->
+        <div class="editor-status-bar">
+          <span id="footer-pos">Line 1, Column 1</span>
+          <span><i class="fab fa-node-js"></i> JavaScript ES2024 / Node.js</span>
+        </div>
+      </section>
+
+      <!-- Right Panel: Output Terminal -->
+      <section class="terminal-pane">
+        <div class="output-header-tabs">
+          <div class="out-tab active" id="tab-terminal"><i class="fas fa-terminal"></i> CONSOLE OUTPUT</div>
+          <div class="out-tab" id="tab-problems"><i class="fas fa-exclamation-triangle"></i> PROBLEMS <span class="badge-num">0</span></div>
+        </div>
+
+        <div class="terminal-toolbar">
+          <div class="term-tools">
+            <button class="term-tool-btn" id="btn-copy-out" title="Copy Console Output"><i class="fas fa-copy"></i></button>
+            <button class="term-tool-btn" id="btn-download-out" title="Download Output Log"><i class="fas fa-download"></i></button>
+            <button class="term-tool-btn" id="btn-clear-out" title="Clear Console"><i class="fas fa-trash-alt"></i></button>
+            <button class="term-tool-btn" id="start-term" title="Restart Environment"><i class="fas fa-sync-alt"></i></button>
+            <button class="term-tool-btn" id="term-expand" title="Expand/Collapse"><i class="fas fa-expand-alt"></i></button>
+          </div>
+          <span class="badge-online"><span class="dot"></span> Engine Active</span>
+        </div>
+
+        <!-- Output Terminal Window -->
+        <div class="terminal-screen" id="terminal-screen">
+          <div class="term-line welcome">** Online JavaScript Interpreter & ES2024 Runtime **</div>
+          <div class="term-line hint">Type JavaScript code and click ▶ Run Code or press Ctrl+Enter to execute.</div>
+          <div class="prompt-row" id="prompt-row">
+            <span class="prompt-sym">&gt;</span>
+            <span class="cursor"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Hidden File Input for opening files -->
+  <input type="file" id="file-input" style="display:none;" accept=".js,.ts,.json,.txt,.html,.css">
+
+  <script src="app.js?v=20260720_01"></script>
+</body>
+</html>
