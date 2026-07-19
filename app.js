@@ -35,103 +35,103 @@ for (let i = 1; i <= 3; i++) {
 
   // 24 JavaScript Snippets (!1..!9 and !!10..!!24)
   const DEFAULT_SNIPPETS = {
-    "!1": {
-      "label": "JS Snippet 1",
-      "text": "// Random number sum & condition check\nconst n = Math.floor(Math.random() * 900) + 100;\nconst digits = String(n).split('').map(Number);\nconst sum = digits.reduce((a, b) => a + b, 0);\nconsole.log(n, sum % 5 === 0);"
-    },
-    "!2": {
-      "label": "JS Snippet 2",
-      "text": "// Salary tax calculation\nconst n = Number(prompt(\"Enter salary:\"));\nlet h;\nif (n <= 6000) {\n  h = 0.1;\n} else if (n <= 10000) {\n  h = 0.15;\n} else if (n <= 15000) {\n  h = 0.17;\n} else {\n  h = 0.2;\n}\nconst z = n * h;\nconsole.log(`Tax: ${z}`);\nconsole.log(`Net salary: ${n - z}`);"
-    },
-    "!3": {
-      "label": "JS Snippet 3",
-      "text": "// Purchase discount calculation\nconst n = Number(prompt(\"Enter total sum:\"));\nlet h;\nif (n <= 5000) {\n  h = 0.05;\n} else if (n <= 15000) {\n  h = 0.12;\n} else if (n <= 25000) {\n  h = 0.2;\n} else {\n  h = 0.3;\n}\nconst z = n * h;\nconsole.log(`Discount: ${z}`);\nconsole.log(`Final total: ${n - z}`);"
-    },
-    "!4": {
-      "label": "JS Snippet 4",
-      "text": "// Array filtering & product\nconst n = Number(prompt(\"Enter array size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 25) + 1);\nconst even = a.filter(x => x % 2 === 0);\nconst s = even.reduce((acc, x) => acc + x, 0);\nlet p = 1;\nfor (const x of even) {\n  p *= x;\n}\nconsole.log(a, s, p);"
-    },
-    "!5": {
-      "label": "JS Snippet 5",
-      "text": "// Time of day greeting\nconst n = Number(prompt(\"Enter hour (0-23):\"));\nif (n < 0 || n > 23) {\n  console.log(\"Error\");\n} else if (n >= 4 && n < 10) {\n  console.log(\"Good morning!\");\n} else if (n >= 10 && n < 16) {\n  console.log(\"Good day!\");\n} else if (n >= 16 && n < 21) {\n  console.log(\"Good evening!\");\n} else {\n  console.log(\"Good night!\");\n}"
-    },
-    "!6": {
-      "label": "JS Snippet 6",
-      "text": "// Digits range check\nconst n = Math.floor(Math.random() * 900) + 100;\nconst s = String(n).split('').reduce((acc, d) => acc + Number(d), 0);\nconsole.log(n, s >= 10 && s <= 99);"
-    },
-    "!7": {
-      "label": "JS Snippet 7",
-      "text": "// Student grades & scholarship calculator\nconst a = Number(prompt(\"Math:\"));\nconst b = Number(prompt(\"Russian:\"));\nconst c = Number(prompt(\"CS:\"));\nconst d = Number(prompt(\"Physics:\"));\nconst res1 = a + b + c + d;\nconst avg = res1 / 4;\nif (Math.min(a, b, c, d) >= 3) {\n  if (avg >= 4.5) {\n    console.log(5000);\n  } else if (avg >= 4) {\n    console.log(2500);\n  } else {\n    console.log(0);\n  }\n} else {\n  console.log(0);\n}"
-    },
-    "!8": {
-      "label": "JS Snippet 8",
-      "text": "// Array positive numbers average\nconst n = Number(prompt(\"Enter array size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 201) - 100);\nconst pos = a.filter(x => x > 0);\nconst avg = pos.length > 0 ? pos.reduce((acc, x) => acc + x, 0) / pos.length : 0;\nconsole.log(a, pos.length, avg);"
-    },
-    "!9": {
-      "label": "JS Snippet 9",
-      "text": "// Array max negative number\nconst n = Number(prompt(\"Enter array size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 101) - 50);\nconst neg = a.filter(x => x < 0);\nconsole.log(a, neg.length > 0 ? Math.max(...neg) : \"none\");"
-    },
-    "!!10": {
-      "label": "JS Snippet 10",
-      "text": "// 2D Matrix main diagonal sum\nconst n = Number(prompt(\"Enter matrix size N:\"));\nconst matrix = [];\nfor (let i = 0; i < n; i++) {\n  const row = prompt(`Enter row ${i + 1} (${n} numbers space-separated):`).split(' ').map(Number);\n  matrix.push(row);\n}\nlet diagSum = 0;\nfor (let i = 0; i < n; i++) {\n  diagSum += matrix[i][i];\n}\nconsole.log(\"Diagonal sum:\", diagSum);"
-    },
-    "!!11": {
-      "label": "JS Snippet 11",
-      "text": "// Swap min and max in array\nconst n = Number(prompt(\"Enter size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 51));\nlet iMax = a.indexOf(Math.max(...a));\nlet iMin = a.indexOf(Math.min(...a));\nconst temp = a[iMax];\na[iMax] = a[iMin];\na[iMin] = temp;\nconsole.log(\"Swapped array:\", a);"
-    },
-    "!!12": {
-      "label": "JS Snippet 12",
-      "text": "// Basic Calculator\nconst a = parseFloat(prompt(\"First number:\"));\nconst op = prompt(\"Operator (+, -, *, /):\");\nconst b = parseFloat(prompt(\"Second number:\"));\nif (op === \"+\") {\n  console.log(a + b);\n} else if (op === \"-\") {\n  console.log(a - b);\n} else if (op === \"*\") {\n  console.log(a * b);\n} else if (op === \"/\") {\n  console.log(a / b);\n} else {\n  console.log(\"Invalid operator!\");\n}"
-    },
-    "!!13": {
-      "label": "JS Snippet 13",
-      "text": "// Array divisibility check\nconst n = Number(prompt(\"Enter array size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 100) + 1);\nconst p = a.filter(x => x % 7 === 0 && x % 5 !== 0 && x % 3 !== 0);\nconsole.log(a, p.length);"
-    },
-    "!!14": {
-      "label": "JS Snippet 14",
-      "text": "// Advanced Math Calculator\nconst a = parseFloat(prompt(\"First number:\"));\nconst op = prompt(\"Operator (**, %, /):\");\nconst b = parseFloat(prompt(\"Second number:\"));\nif (op === \"**\") {\n  console.log(Math.pow(a, b));\n} else if (op === \"%\") {\n  console.log(a % b);\n} else if (op === \"/\") {\n  console.log(a / b);\n} else {\n  console.log(\"Invalid operator!\");\n}"
-    },
-    "!!15": {
-      "label": "JS Snippet 15",
-      "text": "// Set matrix main diagonal to 7\nconst n = Number(prompt(\"Enter size:\"));\nconst a = Array.from({ length: n }, () => Array(n).fill(0));\nfor (let i = 0; i < n; i++) {\n  a[i][i] = 7;\n}\nconsole.log(a);"
-    },
-    "!!16": {
-      "label": "JS Snippet 16",
-      "text": "// String Slicing & Operations\nconst s = \"programming\";\nconsole.log(s[2]);\nconsole.log(s[s.length - 2]);\nconsole.log(s.slice(0, 5));\nconsole.log(s.slice(0, -2));\nconsole.log(s.split('').filter((_, i) => i % 2 === 0).join(''));\nconsole.log(s.split('').reverse().join(''));\nconsole.log(s.length);"
-    },
-    "!!17": {
-      "label": "JS Snippet 17",
-      "text": "// Array even numbers average\nconst n = Number(prompt(\"Enter size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 26));\nconst even = a.filter(x => x % 2 === 0);\nconst avg = even.length > 0 ? even.reduce((a, b) => a + b, 0) / even.length : 0;\nconsole.log(a, even.length, avg);"
-    },
-    "!!18": {
-      "label": "JS Snippet 18",
-      "text": "// 5 Subjects Scholarship Check\nconst a = Number(prompt(\"Math:\"));\nconst b = Number(prompt(\"History:\"));\nconst c = Number(prompt(\"Russian:\"));\nconst d = Number(prompt(\"CS:\"));\nconst f = Number(prompt(\"Physics:\"));\nconst avg = (a + b + c + d + f) / 5;\nif (Math.min(a, b, c, d, f) >= 3) {\n  if (avg >= 4.5) {\n    console.log(3000);\n  } else if (avg >= 4) {\n    console.log(1500);\n  } else {\n    console.log(0);\n  }\n} else {\n  console.log(0);\n}"
-    },
-    "!!19": {
-      "label": "JS Snippet 19",
-      "text": "// Sales discount calculation\nconst n = Number(prompt(\"Enter sales amount:\"));\nlet p;\nif (n <= 8000) {\n  p = 0.07;\n} else if (n <= 16000) {\n  p = 0.14;\n} else if (n <= 26000) {\n  p = 0.2;\n} else {\n  p = 0.27;\n}\nconst z = n * p;\nconsole.log(`Discount: ${z}`);\nconsole.log(`Final amount: ${n - z}`);"
-    },
-    "!!20": {
-      "label": "JS Snippet 20",
-      "text": "// Division remainder subtraction loop\nlet a = Number(prompt(\"Enter A:\"));\nconst b = Number(prompt(\"Enter B:\"));\nwhile (a >= b) {\n  a -= b;\n}\nconsole.log(\"Remainder:\", a);"
-    },
-    "!!21": {
-      "label": "JS Snippet 21",
-      "text": "// Salary tax calculation 2\nconst n = Number(prompt(\"Enter salary:\"));\nlet p;\nif (n <= 8000) {\n  p = 0.12;\n} else if (n <= 15000) {\n  p = 0.15;\n} else if (n <= 20000) {\n  p = 0.18;\n} else {\n  p = 0.2;\n}\nconst z = n * p;\nconsole.log(`Salary: ${n}`);\nconsole.log(`Tax: ${z}`);\nconsole.log(`Net salary: ${n - z}`);"
-    },
-    "!!22": {
-      "label": "JS Snippet 22",
-      "text": "// Array odd numbers product\nconst n = Number(prompt(\"Enter size:\"));\nconst a = Array.from({ length: n }, () => Math.floor(Math.random() * 61) + 25);\nconst odd = a.filter(x => x % 2 !== 0);\nconst sum = odd.reduce((acc, x) => acc + x, 0);\nlet p = 1;\nfor (const x of odd) {\n  p *= x;\n}\nconsole.log(a, sum, p);"
-    },
-    "!!23": {
-      "label": "JS Snippet 23",
-      "text": "// Polygon sides classifier\nconst n = Number(prompt(\"Enter number of sides:\"));\nif (n < 3) {\n  console.log(\"Error\");\n} else if (n === 3) {\n  console.log(\"Triangle\");\n} else if (n === 4) {\n  console.log(\"Quadrilateral\");\n} else if (n === 5) {\n  console.log(\"Pentagon\");\n} else if (n === 6) {\n  console.log(\"Hexagon\");\n} else if (n === 7) {\n  console.log(\"Heptagon\");\n} else if (n === 8) {\n  console.log(\"Octagon\");\n} else {\n  console.log(\"Polygon\");\n}"
-    },
-    "!!24": {
-      "label": "JS Snippet 24",
-      "text": "// Season classifier\nconst m = Number(prompt(\"Enter month number (1-12):\"));\nif ([12, 1, 2].includes(m)) {\n  console.log(\"Winter\");\n} else if ([3, 4, 5].includes(m)) {\n  console.log(\"Spring\");\n} else if ([6, 7, 8].includes(m)) {\n  console.log(\"Summer\");\n} else if ([9, 10, 11].includes(m)) {\n  console.log(\"Autumn\");\n} else {\n  console.log(\"Error\");\n}"
-    }
-  };
+  "!1": {
+    "label": "Bilet 1",
+    "text": "let chislo = Math.floor(Math.random() * 900) + 100;\n\t\tlet a,b,c,itog\n\t\ta = Math.floor(chislo / 100)\n\t\tb = Math.floor(chislo % 100 / 10)\t\n\t\tc = chislo % 10\n\t\titog = a + b + c\n\t\tif (itog % 5 == 0){\n\t\t\talert('Является')\n\t\t} else{\n\t\t\talert('Не Является')\n\t\t}\n\t\tconsole.log(chislo)"
+  },
+  "!2": {
+    "label": "Bilet 2",
+    "text": "let polsovatel = +prompt('Введите сумму зарплаты')\n\t\tlet nalog, itog\n\t\tif (polsovatel > 0 && polsovatel <= 6000){\n\t\t\tnalog = 10 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t} else if (polsovatel > 6000 && polsovatel <= 10000){\n\t\t\tnalog = 15 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t} else if (polsovatel > 10000 && polsovatel <= 15000){\n\t\t\tnalog = 17 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t} else{\n\t\t\tnalog = 20 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t}"
+  },
+  "!3": {
+    "label": "Bilet 3",
+    "text": "let polsovatel = +prompt('Введите сумму зарплаты')\n\t\tlet skidka, itog\n\t\tif (polsovatel > 0 && polsovatel < 5000){\n\t\t\tskidka = 5 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t} else if (polsovatel >= 5000 && polsovatel < 15000){\n\t\t\tskidka = 12 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t} else if (polsovatel >= 15000 && polsovatel < 25000){\n\t\t\tskidka = 20 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t} else{\n\t\t\tskidka = 30 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t}"
+  },
+  "!4": {
+    "label": "Bilet 4",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tlet s = 0\n\t\tlet p = 1\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 26)\n\t\t\tarr.push(m)\n\t\t}\n\t\tconsole.log(arr)\n\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(arr[i] % 2 == 0 && arr[i] != 0){\n\t\t\t\ts += arr[i]\n\t\t\t\tp *= arr[i]\n\t\t\t}\n\t\t}\n\t\tconsole.log('Сумма четных чисел: ' + s)\n\t\tconsole.log('Произведение четных чисел: ' + p)"
+  },
+  "!5": {
+    "label": "Bilet 5",
+    "text": "let polsovatel = +prompt('Введите время')\n\t\tif (polsovatel >= 4 && polsovatel < 10){\n\t\t\talert(\"Доброе утро\")\n\t\t} else if (polsovatel >= 10 && polsovatel < 16){\n\t\t\talert(\"Добрый день\")\n\t\t} else if (polsovatel >= 16 && polsovatel < 21){\n\t\t\talert(\"Добрый вечер\")\n\t\t} else{\n\t\t\talert(\"Доброй ночи\")\n\t\t}"
+  },
+  "!6": {
+    "label": "Bilet 6",
+    "text": "let chislo = Math.floor(Math.random() * 900) + 100;\n\t\tlet a,b,c,itog\n\t\ta = Math.floor(chislo / 100)\n\t\tb = Math.floor(chislo % 100 / 10)\t\n\t\tc = chislo % 10\n\t\titog = a + b + c\n\t\talert(itog)\n\t\tif (itog >= 10){\n\t\t\talert('Является')\n\t\t} else{\n\t\t\talert('Не Является')\n\t\t}"
+  },
+  "!7": {
+    "label": "Bilet 7",
+    "text": "let mat = +prompt('Введите оценку по математике')\n\t\tlet rs = +prompt('Введите оценку по русскому языку')\n\t\tlet inf = +prompt('Введите оценку по информатике')\n\t\tlet fis = +prompt('Введите оценку по физике')\n\t\tlet itog = (mat + rs + inf + fis) / 4\n\t\tif (itog >= 4.5){\n\t\t\talert(\"Средний балл: \" + itog + \" Стипендия 5000\")\n\t\t} else if (itog >= 4 && itog < 4.5){\n\t\t\talert(\"Средний балл: \" + itog + \" Стипендия 2500\")\n\t\t} else{\n\t\t\talert(\"Средний балл: \" + itog + \" Стипендия 0\")\n\t\t}"
+  },
+  "!8": {
+    "label": "Bilet 8",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tlet sr = 0\n\t\tlet s = 0\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 201) - 100\n\t\t\tarr.push(m)\n\t\t}\n\t\t\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(arr[i] > 0){\n\t\t\t\tsr += arr[i]\n\t\t\t\ts += 1\n\t\t\t}\n\t\t}\n\t\tsr = sr / s\n\t\tconsole.log(\"Массив: \" + arr)\n\t\tconsole.log('Число положительных чисел: ' + s)\n\t\tconsole.log('Среднее арифметическая число: ' + sr)"
+  },
+  "!9": {
+    "label": "Bilet 9",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\tlet max = null\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 101) - 50\n\t\t\tarr.push(m)\n\t\t}\n\t\t\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(arr[i] < 0){\n\t\t\t\tif(max < arr[i] || max == null)\n\t\t\t\tmax = arr[i]\n\t\t\t}\n\t\t}\n\t\tconsole.log(\"Массив: \" + arr)\n\t\tconsole.log('Максимальный отрицательный элемент: ' + max)"
+  },
+  "!!10": {
+    "label": "Bilet 10",
+    "text": "let num =[[1,2,3], [4,5,6], [7,8,9]] \n\tlet sum = 0\n\tfor(let i = 0;i < num.length;i++){\n\t\tsum += num[i][i]\n\t\tconsole.log(num[i][i])\n\t}\n\tconsole.log('Сумма главной диагонали: ' + sum)"
+  },
+  "!!11": {
+    "label": "Bilet 11",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tlet max, min, minIndex, maxIndex\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 51)\n\t\t\tarr.push(m)\n\t\t}\n\t\tmin = arr[0]\n\t\tmax = arr[0]\n\t\tconsole.log('Исходный массив: ' + arr)\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(max < arr[i]){\n\t\t\t\tmax = arr[i]\n\t\t\t\tmaxIndex = i\n\t\t\t}\n\t\t\tif(min > arr[i]){\n\t\t\t\tmin = arr[i]\n\t\t\t\tminIndex = i\n\t\t\t}\n\t\t}\n\t\t\tarr[minIndex] = max\n\t\t\tarr[maxIndex] = min\n\t\tconsole.log('После изменение: ' + arr)"
+  },
+  "!!12": {
+    "label": "Bilet 12",
+    "text": "function plus(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = (+chislo1) + (+chislo2);\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}\n\tfunction minus(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = chislo1 - chislo2;\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}\n\tfunction ymn(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = chislo1 * chislo2;\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}\n\tfunction delen(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = chislo1 / chislo2;\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}"
+  },
+  "!!13": {
+    "label": "Bilet 13",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\tlet count = 0\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 100) - 1\n\t\t\tarr.push(m) \n\t\t}\n\t\t\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(arr[i] % 7 == 0 && arr[i] % 5 != 0 && arr[i] % 3 != 0){\n\t\t\t\tcount++\n\t\t\t}\n\t\t}\n\t\tconsole.log(\"Массив: \" + arr)\n\t\tconsole.log('Количество элементов по условию: ' + count)"
+  },
+  "!!14": {
+    "label": "Bilet 14",
+    "text": "function st(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = chislo1 ** chislo2;\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}\n\tfunction del(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = Math.floor(chislo1 / chislo2);\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}\n\tfunction dlos(){\n\t\tlet chislo1 = document.getElementById('chislo1').value;\n\t\tlet chislo2 = document.getElementById('chislo2').value;\n\t\tlet otvet = chislo1 % chislo2;\n\t\tdocument.getElementById('otvet').innerHTML = otvet;\n\t}"
+  },
+  "!!15": {
+    "label": "Bilet 15",
+    "text": "let num =[[1,2,3], [4,5,6], [7,8,9]] \n\tconsole.log(\"Массив: \" +num)\n\tfor(let i = 0;i < num.length;i++){\n\t\tnum[i][i] = 7\n\t}\n\tconsole.log('Измененные список: ' + num)"
+  },
+  "!!16": {
+    "label": "Bilet 16",
+    "text": "const s = 'Программирование'\n\tconsole.log(s)\n\n\tconsole.log('a) Третий символ- ' + s[2])\n\n\tconsole.log('b) Предпоследний символ- ' + s[s.length - 2])\n\n\tconsole.log('c) Первые пять символов- ' + s.slice(0, 5))\n\n\tconsole.log('d) Строка без последних двух символов- ' + s.slice(0, -2))\n\n\tfor (let i = 0; i < s.length; i += 2) {\n\t  console.log('e) Символы с чётными индексами:', s[i]);\n\t}\n\n\tfor (let i = 1; i < s.length; i += 2) {\n\t  console.log('f) Символы с нечётными индексами:', s[i]);\n\t}\n\n\tconsole.log('g) Строка в обратном порядке:', s.split('').reverse().join(''));\n\n\tfor (let i = s.length - 1; i >= 0; i -= 2) {\n\tconsole.log('h) Через один в обратном порядке:', s[i]);\n\t}\n\n\tconsole.log('i) Длина строки- ' + s.length)"
+  },
+  "!!17": {
+    "label": "Bilet 17",
+    "text": "let mat = +prompt('Введите оценку по математике')\n\t\tlet ist = +prompt('Введите оценку по истории')\n\t\tlet rs = +prompt('Введите оценку по русскому языку')\n\t\tlet inf = +prompt('Введите оценку по информатике')\n\t\tlet fis = +prompt('Введите оценку по физике')\n\t\tlet itog = (mat + ist + rs + inf + fis) / 5\n\t\tif (itog >= 4.5){\n\t\t\talert(\"Средний балл: \" + itog + \" Стипендия 3000\")\n\t\t} else if (itog >= 4 && itog < 4.5){\n\t\t\talert(\"Средний балл: \" + itog + \" Стипендия 1500\")\n\t\t} else{\n\t\t\talert(\"Средний балл: \" + itog + \" Стипендия 0\")\n\t\t}"
+  },
+  "!!18": {
+    "label": "Bilet 18",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tlet sum = 0\n\t\tlet count = 0\n\t\tlet sr = 0\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 26)\n\t\t\tarr.push(m)\n\t\t}\n\t\t\n\t\t\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(arr[i] % 2 == 0){\n\t\t\t\tsum += arr[i]\n\t\t\t\tcount++\n\t\t\t}\n\t\t}\n\t\tsr = sum / count\n\t\tconsole.log('Массив: ' + arr)\n\t\tconsole.log('Число четных чисел: ' + count)\n\t\tconsole.log('Среднее арифметическая число: ' + sr)"
+  },
+  "!!19": {
+    "label": "Bilet 19",
+    "text": "let polsovatel = +prompt('Введите сумму зарплаты')\n\t\tlet skidka, itog\n\t\tif (polsovatel > 0 && polsovatel < 8000){\n\t\t\tskidka = 7 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t} else if (polsovatel >= 8000 && polsovatel < 16000){\n\t\t\tskidka = 14 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t} else if (polsovatel >= 16000 && polsovatel < 26000){\n\t\t\tskidka = 20 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t} else{\n\t\t\tskidka = 27 * polsovatel / 100\n\t\t\titog = polsovatel - skidka\n\t\t\talert(\"Скидка: \" + skidka + \" Продажа с вычетом скидки: \" + itog)\n\t\t}"
+  },
+  "!!20": {
+    "label": "Bilet 20",
+    "text": "let polsovatel = +prompt('Введите сумму зарплаты')\n\t\tlet nalog, itog\n\t\tif (polsovatel > 0 && polsovatel <= 8000){\n\t\t\tnalog = 12 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Зарплата: \" + polsovatel + \" Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t} else if (polsovatel > 8000 && polsovatel <= 15000){\n\t\t\tnalog = 15 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Зарплата: \" + polsovatel + \" Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t} else if (polsovatel > 15000 && polsovatel <= 20000){\n\t\t\tnalog = 18 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Зарплата: \" + polsovatel + \" Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t} else{\n\t\t\tnalog = 20 * polsovatel / 100\n\t\t\titog = polsovatel - nalog\n\t\t\talert(\"Зарплата: \" + polsovatel + \" Налог: \" + nalog + \" Зарплата с вычетом налога: \" + itog)\n\t\t}"
+  },
+  "!!21": {
+    "label": "Bilet 21",
+    "text": "let a = +prompt('Введите число отрезка A')\n\t\tlet b = +prompt('Введите число отрезка B')\n\t\twhile(a <= b){\n\t\t\ta = +prompt('Отрезок A, должен быть больше B')\n\t\t    b = +prompt('Отрезок B, должен быть меньше A')\n\t\t}\n\t\tfor(let i = 0;i < a;i++){\n\t\t\tif(a > b){\n\t\t\t\ta -= b\n\t\t\t}\n\t\t}\n\t\tconsole.log(\"Длина не занятой части отрезка A - \" + a)"
+  },
+  "!!22": {
+    "label": "Bilet 22",
+    "text": "let n = +prompt(\"Введите размер массива (более 4):\")\n\t\twhile (n <= 4){\n\t\t\tn = +prompt(\"Размер должен быть больше 4. Введите размер массива:\");\n\t\t}\n\t\tlet arr = []\n\t\tlet s = 0\n\t\tlet p = 1\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tlet m = Math.floor(Math.random() * 61) + 25\n\t\t\tarr.push(m)\n\t\t}\n\t\tconsole.log(arr)\n\n\t\tfor(let i = 0;i < n;i++){\n\t\t\tif(arr[i] % 2 != 0){\n\t\t\t\ts += arr[i]\n\t\t\t\tp *= arr[i]\n\t\t\t}\n\t\t}\n\t\tconsole.log('Сумма нечетных чисел: ' + s)\n\t\tconsole.log('Произведение нечетных чисел: ' + p)"
+  },
+  "!!23": {
+    "label": "Bilet 23",
+    "text": "let n = +prompt('Введите количество геометрических узлов')\n\t\twhile (n <= 2){\n\t\t\tn = +prompt(\"Ошибка. Углов должно быть больше\");\n\t\t}\n\t\tif (n == 3){\n\t\t\talert(\"Треугольник\")\n\t\t} else if (n == 4){\n\t\t\talert(\"Четырехугольник\")\n\t\t} else if (n == 5){\n\t\t\talert(\"Пятиугольник\")\n\t\t} else if (n == 6){\n\t\t\talert(\"Шестиугольник\")\n\t\t} else if (n == 7){\n\t\t\talert(\"Семиугольник\")\n\t\t} else if (n == 8){\n\t\t\talert(\"Восьмиугольник\")\n\t\t} else if (n > 8){\n\t\t\talert(\"Многоугольник\")\n\t\t}"
+  },
+  "!!24": {
+    "label": "Bilet 24",
+    "text": "let n = +prompt('Введите номер месяца')\n\t\tif (n >= 3 && n <= 5){\n\t\t\talert(\"Весна\")\n\t\t} else if (n >= 6 && n <= 8){\n\t\t\talert(\"Лето\")\n\t\t} else if (n >= 9 && n <= 11){\n\t\t\talert(\"Осень\")\n\t\t} else if (n == 12 || n == 1 || n == 2){\n\t\t\talert(\"Зима\")\n\t\t}"
+  }
+};
 
   // State
   let snippets = loadSnippets();
