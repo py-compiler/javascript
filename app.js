@@ -538,12 +538,13 @@ for (let i = 1; i <= 3; i++) {
     clearTerminal();
     appendToTerminal('$ node main.js', 'info');
 
-    // Intercept console outputs
+    // Intercept console outputs & prompt inputs
     const logs = [];
     const origLog = console.log;
     const origError = console.error;
     const origWarn = console.warn;
     const origInfo = console.info;
+    const origPrompt = window.prompt;
 
     console.log = function(...args) {
       appendToTerminal(args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' '), 'stdout');
@@ -565,6 +566,20 @@ for (let i = 1; i <= 3; i++) {
       origInfo.apply(console, args);
     };
 
+    window.prompt = function(message, defaultVal) {
+      const res = origPrompt.call(window, message, defaultVal);
+      appendToTerminal(`${message || 'Input:'} ${res !== null ? res : ''}`, 'info');
+      return res;
+    };
+
+    const restoreGlobals = () => {
+      console.log = origLog;
+      console.error = origError;
+      console.warn = origWarn;
+      console.info = origInfo;
+      window.prompt = origPrompt;
+    };
+
     try {
       // Safe sandboxed async function execution
       const asyncRunner = new Function(`return (async () => {
@@ -580,17 +595,11 @@ for (let i = 1; i <= 3; i++) {
           appendToTerminal(`  ${firstStackLine.trim()}`, 'stderr');
         }
       }).finally(() => {
-        console.log = origLog;
-        console.error = origError;
-        console.warn = origWarn;
-        console.info = origInfo;
+        restoreGlobals();
       });
     } catch (syntaxErr) {
       appendToTerminal(`SyntaxError: ${syntaxErr.message}`, 'stderr');
-      console.log = origLog;
-      console.error = origError;
-      console.warn = origWarn;
-      console.info = origInfo;
+      restoreGlobals();
     }
   }
 
